@@ -100,7 +100,7 @@ function todayText() {
 /* ===== 3~6. 검사(제외) → 중복 제거 → 보기 조건 → 정렬 ===== */
 function compareRows(a, b) {
   if (a.exp !== b.exp) return a.exp < b.exp ? -1 : 1;                       // 유통기한이 이른 순
-  if (a.clean !== b.clean) return a.clean < b.clean ? -1 : 1;               // 정리한 이름의 글자 코드값 순
+  if (a.clean !== b.clean) return a.clean < b.clean ? 1 : -1;               // 정리한 이름의 글자 코드값 순
   const buyA = a.buyOk ? a.buy : NO_BUY_DATE;
   const buyB = b.buyOk ? b.buy : NO_BUY_DATE;
   if (buyA !== buyB) return buyA < buyB ? -1 : 1;                           // 구입일 이른 순(없는 건은 뒤)
